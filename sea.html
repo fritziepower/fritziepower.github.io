@@ -123,7 +123,7 @@ input:focus-visible, textarea:focus-visible { outline-offset: 2px; }
 @media (max-width: 999px) { .snap + form { margin-top: 18px; } }
 @media (min-width: 1000px) { .snap { position: absolute; right: calc(50% + 17rem - 18px); top: calc(clamp(72px, 10svh, 120px) + 150px); width: 236px; margin: 0; } }
 /* The evening: hills that rise over the world, words on the water */
-.sent #help { max-width: none; color: var(--ink); }
+.sent #help { max-width: none; color: var(--ink); } #help.note { max-width: none; color: var(--ink); }
 .sent #help a { display: inline-block; padding-block: 4px; overflow-wrap: anywhere; }
 .bottle { transition: opacity 200ms ease; }
 .sent .bottle { opacity: 0; } /* the bottle has gone to sea */
@@ -183,6 +183,18 @@ html.large #score { min-width: 0; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } nav a::after { transition: none; } .moored { animation: none; } button { transition: background-color 160ms ease; } button:active { transform: none; } }
 @media (max-height: 620px) { #woods .more { margin-top: -4px; } }
 
+/* From page to page: a short crossfade, while the name and the menu stay where they are */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .name { view-transition-name: name; } header nav, .dock { view-transition-name: menu; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; animation-timing-function: var(--ease-out); }
+  ::view-transition-group(name), ::view-transition-group(menu) { animation-duration: 280ms; animation-timing-function: var(--ease-out); }
+}
+button.copy { padding: 0 6px; background: none; color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--red); }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+@media (hover: hover) and (pointer: fine) { button.copy:hover { background: none; color: var(--red); } }
+@media print { .dock, .skip, #sky, .aim, #hold, .turns { display: none !important; } h1 em, h2 em { clip-path: none !important; } }
+
 /* The lab notebook */
 .book { --tint: var(--red); }
 .book header { position: relative; flex-wrap: wrap; }
@@ -222,6 +234,13 @@ html.large #score { min-width: 0; }
 .three .where { margin-top: 8px; }
 .three .where + p { margin-top: 10px; }
 .how { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--mist); color: var(--soft); font-size: 1rem; }
+/* one look, a hundred looks */
+#wave { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 72px); align-items: center; padding-top: clamp(72px, 8vw, 112px); }
+#wave p:not(.how, .looks) { max-width: 46ch; margin-top: 16px; font-size: 1.15rem; }
+.plot { height: 290px; } .plot svg { display: block; overflow: visible; }
+.plot .tag { opacity: 0; transition: opacity 300ms ease; } .plot .pen { font: 400 28px/1 var(--hand); fill: var(--ink); stroke: var(--white); stroke-width: 7px; stroke-linejoin: round; paint-order: stroke; }
+.turns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.looks { flex: 1; min-width: 6.2ch; font: 400 2.1rem/1 var(--hand); font-variant-numeric: tabular-nums; }
 .bench__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: clamp(24px, 5vw, 72px); align-items: end; }
 .bench__top p { max-width: 52ch; margin-top: 16px; font-size: 1.15rem; }
 #bench dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 72px); margin-top: 24px; border-top: var(--line); }
@@ -262,7 +281,8 @@ summary, .book .name { transition: color 160ms ease; }
   .dock { top: auto; right: auto; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); } .dock a { min-height: 48px; }
   @media (max-width: 400px) { .dock { gap: 0; } .dock a { padding-inline: 9px; } }
   .book main { padding-bottom: 72px; }
-  .open, .lead, .three, .two, .bench__top, #bench dl { grid-template-columns: minmax(0, 1fr); }
+  .open, .lead, .three, .two, .bench__top, #wave, #bench dl { grid-template-columns: minmax(0, 1fr); }
+  .looks { flex: 1 0 100%; } .turns button { flex: 1; }
   .desk { width: 250px; } .lead { gap: 14px; } .lead .art { width: 150px; }
   .three { gap: 40px; } .three .art { width: 128px; margin-bottom: 10px; }
   .bench__top .art { width: 250px; }
@@ -332,6 +352,11 @@ summary, .book .name { transition: color 160ms ease; }
 @media (prefers-reduced-motion: reduce) { .bob { animation: none; } }
 </style>
 <noscript><style>[data-boat], [data-way], .helm, .round { display: none; }</style></noscript>
+<link rel="canonical" href="https://fritziepower.github.io/sea.html">
+<link rel="apple-touch-icon" href="https://fritziepower.github.io/icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://fritziepower.github.io/sea.html","about":{"@type":"Person","@id":"https://fritziepower.github.io/#me","name":"Federica Rumor","url":"https://fritziepower.github.io/","jobTitle":"Neural engineer","description":"Neural engineer, sailor and hunter.","alumniOf":[{"@type":"CollegeOrUniversity","name":"Technical University of Denmark"},{"@type":"CollegeOrUniversity","name":"University of Copenhagen"},{"@type":"CollegeOrUniversity","name":"University of Aberdeen"}],"knowsLanguage":["en","it","da"]}}</script>
+<meta name="theme-color" content="#ffffff">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body class="book log">
 <a class="skip" href="#fleet">Skip to the boats</a>
